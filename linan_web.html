@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林安 | 内容策划 & AI 应用探索者</title>
+    <style>
+        :root {
+            --bg-color: #0f172a; /* 深蓝色背景 */
+            --card-bg: rgba(30, 41, 59, 0.7); /* 半透明卡片背景 */
+            --text-main: #f8fafc; /* 主要文字白色 */
+            --text-sub: #94a3b8; /* 次要文字灰蓝 */
+            --accent: #38bdf8; /* 科技蓝点缀 */
+            --chat-user-bg: #38bdf8;
+            --chat-bot-bg: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* 头部区域 */
+        header {
+            text-align: center;
+            padding: 20px 0;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #0f172a);
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: var(--text-sub);
+            font-size: 16px;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        /* 个人信息卡片 */
+        .info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .section-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* 数字分身聊天区 */
+        .chat-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+            animation: slideUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bot-status {
+            width: 8px;
+            height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .chat-window {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 4px;
+            margin-bottom: 16px;
+        }
+
+        /* 滚动条样式 */
+        .chat-window::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-window::-webkit-scrollbar-thumb {
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 3px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background-color: var(--chat-bot-bg);
+            border-bottom-left-radius: 2px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background-color: var(--chat-user-bg);
+            color: #0f172a;
+            border-bottom-right-radius: 2px;
+            font-weight: 500;
+        }
+
+        .typing-indicator {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-left: 10px;
+            display: none;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent);
+        }
+
+        button {
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            padding: 0 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 手机端适配微调 */
+        @media (max-width: 480px) {
+            .container {
+                gap: 16px;
+            }
+            .chat-section {
+                height: 450px;
+            }
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 头部 -->
+    <header>
+        <div class="avatar">👤</div> <!-- 这里可以替换成你的真实头像图片 <img src="..." /> -->
+        <h1>林安</h1>
+        <p class="tagline">一个正在学习用 AI 做产品的内容策划</p>
+    </header>
+
+    <!-- 个人信息区 -->
+    <section class="info-card">
+        <div class="section-title">关于我</div>
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">当前状态</span>
+                <span class="info-value">整理自己的作品和写作方向，搭建个人主页</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">核心兴趣</span>
+                <div class="tags">
+                    <span class="tag">AI 应用</span>
+                    <span class="tag">写作</span>
+                    <span class="tag">旅行</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="info-label">记忆点</span>
+                <span class="info-value">喜欢把复杂问题讲成人话 🗣️</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">擅长方向</span>
+                <span class="info-value">内容表达 · AI 应用落地 · 知识整理</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数字分身聊天区 -->
+    <section class="chat-section">
+        <div class="chat-header">
+            <div class="bot-status"></div>
+            <div style="font-weight: 600; font-size: 15px;">林安的数字分身</div>
+            <div style="font-size: 12px; color: var(--text-sub); margin-left: auto;">在线</div>
+        </div>
+        
+        <div class="chat-window" id="chatWindow">
+            <!-- 消息会动态插入这里 -->
+        </div>
+        
+        <div class="typing-indicator" id="typingIndicator">数字分身正在思考...</div>
+
+        <div class="chat-input-area">
+            <input type="text" id="userInput" placeholder="问我点什么？比如：你在做什么？" onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">发送</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    // 数字分身的知识库
+    const botKnowledge = {
+        identity: "我是林安的数字分身。林安是一名内容策划，正在探索如何用 AI 打造产品。",
+        currentWork: "他目前正在整理自己的过往作品，梳理未来的写作方向，并搭建这个个人主页。",
+        skills: "他擅长将复杂的技术或概念用通俗易懂的语言（人话）表达出来。关注 AI 应用、内容策略和知识整理。",
+        contact: "你可以通过邮件联系他：linan@example.com (示例)，或者在社交媒体上搜索“林安”。",
+        works: "他的作品集正在整理中，很快就会上线！目前主要聚焦于 AI 工具的效率提升案例和内容策划方案。",
+        default: "这个问题很有意思！不过我现在还在学习阶段。你可以问问我在做什么、我的作品或者怎么联系我。"
+    };
+
+    // 预设的常见问题关键词匹配
+    const faqMap = [
+        { keywords: ["做什么", "忙什么", "最近"], answer: botKnowledge.currentWork },
+        { keywords: ["作品", "案例", "项目"], answer: botKnowledge.works },
+        { keywords: ["联系", "邮箱", "微信", "找到"], answer: botKnowledge.contact },
+        { keywords: ["是谁", "身份", "职业"], answer: botKnowledge.identity + " " + botKnowledge.skills },
+        { keywords: ["擅长", "厉害", "特点"], answer: botKnowledge.skills },
+        { keywords: ["你好", "嗨", "hello"], answer: "你好！我是林安的数字分身。有什么可以帮你的吗？" }
+    ];
+
+    const chatWindow = document.getElementById('chatWindow');
+    const userInput = document.getElementById('userInput');
+    const typingIndicator = document.getElementById('typingIndicator');
+
+    // 初始化欢迎语
+    window.onload = () => {
+        addMessage("bot", "你好！我是林安的数字分身 👋。\n他正在整理作品集，如果你想知道他在做什么、有哪些作品或者怎么联系他，随时问我！");
+    };
+
+    function handleKeyPress(e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    function sendMessage() {
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        // 1. 添加用户消息
+        addMessage("user", text);
+        userInput.value = '';
+
+        // 2. 模拟思考延迟
+        showTyping(true);
+        
+        setTimeout(() => {
+            const response = getBotResponse(text);
+            showTyping(false);
+            addMessage("bot", response);
+        }, 800 + Math.random() * 500); // 随机延迟 0.8-1.3 秒，更像真人
+    }
+
+    function getBotResponse(input) {
+        input = input.toLowerCase();
+        
+        for (let item of faqMap) {
+            if (item.keywords.some(keyword => input.includes(keyword))) {
+                return item.answer;
+            }
+        }
+        return botKnowledge.default;
+    }
+
+    function addMessage(sender, text) {
+        const div = document.createElement('div');
+        div.className = `message ${sender}`;
+        // 支持简单的换行
+        div.innerHTML = text.replace(/\n/g, '<br>');
+        chatWindow.appendChild(div);
+        scrollToBottom();
+    }
+
+    function showTyping(show) {
+        typingIndicator.style.display = show ? 'block' : 'none';
+        if(show) scrollToBottom();
+    }
+
+    function scrollToBottom() {
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
